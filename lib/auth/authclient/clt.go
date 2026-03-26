@@ -859,6 +859,8 @@ type WebService interface {
 
 	// SetAppSessionDBSCPublicKey sets the DBSC public key on an application web session.
 	SetAppSessionDBSCPublicKey(ctx context.Context, sessionID string, publicKey []byte) error
+	// SignDBSCChallenge signs a challenge used to bind a device to a web session.
+	SignDBSCChallenge(ctx context.Context, sessionID string) (string, error)
 }
 
 // OIDCAuthResponse is returned when auth server validated callback parameters

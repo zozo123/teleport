@@ -6385,6 +6385,19 @@ func (a *ServerWithRoles) GenerateAppToken(ctx context.Context, req types.Genera
 	return token, nil
 }
 
+// SignDBSCChallenge creates a signed challenge.
+func (a *ServerWithRoles) SignDBSCChallenge(ctx context.Context, sessionID string) (string, error) {
+	if !a.hasBuiltinRole(types.RoleProxy) {
+		return "", trace.AccessDenied("only proxies can sign DBSC challenges")
+	}
+
+	challenge, err := a.authServer.signDBSCChallenge(ctx, sessionID)
+	if err != nil {
+		return "", trace.Wrap(err)
+	}
+	return challenge, nil
+}
+
 func (a *ServerWithRoles) Close() error {
 	return a.authServer.Close()
 }
